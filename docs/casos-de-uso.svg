@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" font-family="Arial, Helvetica, sans-serif">
+<defs><marker id="seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#333" stroke-width="1.4"/></marker></defs>
+<rect width="1000" height="620" fill="#fff"/>
+<rect x="175" y="15" width="810" height="585" rx="6" fill="#fafafa" stroke="#333" stroke-width="1.5"/>
+<text x="190" y="38" font-size="15" font-weight="bold" fill="#222">Baozi Store API REST</text>
+<line x1="88" y1="345" x2="330" y2="175" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="330" y2="265" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="330" y2="355" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="330" y2="445" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="330" y2="535" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="590" y2="175" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="590" y2="265" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="590" y2="355" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="590" y2="445" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="590" y2="535" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="850" y2="175" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="850" y2="265" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="850" y2="355" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="850" y2="445" stroke="#555" stroke-width="1"/>
+<line x1="88" y1="345" x2="850" y2="535" stroke="#555" stroke-width="1"/>
+<line x1="850" y1="175" x2="850" y2="112" stroke="#333" stroke-width="1.2" stroke-dasharray="6,4" marker-end="url(#seta)"/>
+<text x="858" y="140" font-size="12" font-style="italic" fill="#222">&lt;&lt;include&gt;&gt;</text>
+<ellipse cx="330" cy="175" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="330" y="180" text-anchor="middle" font-size="13" fill="#111">Cadastrar cliente</text>
+<ellipse cx="330" cy="265" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="330" y="262" text-anchor="middle" font-size="13" fill="#111">Consultar cliente</text><text x="330" y="278" text-anchor="middle" font-size="12" fill="#444">por ID</text>
+<ellipse cx="330" cy="355" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="330" y="352" text-anchor="middle" font-size="13" fill="#111">Listar clientes</text><text x="330" y="368" text-anchor="middle" font-size="12" fill="#444">(todos)</text>
+<ellipse cx="330" cy="445" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="330" y="442" text-anchor="middle" font-size="13" fill="#111">Atualizar cliente</text><text x="330" y="458" text-anchor="middle" font-size="12" fill="#444">(opcional)</text>
+<ellipse cx="330" cy="535" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="330" y="540" text-anchor="middle" font-size="13" fill="#111">Apagar cliente</text>
+<ellipse cx="590" cy="175" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="590" y="180" text-anchor="middle" font-size="13" fill="#111">Cadastrar produto</text>
+<ellipse cx="590" cy="265" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="590" y="262" text-anchor="middle" font-size="13" fill="#111">Consultar produto</text><text x="590" y="278" text-anchor="middle" font-size="12" fill="#444">por ID</text>
+<ellipse cx="590" cy="355" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="590" y="352" text-anchor="middle" font-size="13" fill="#111">Listar produtos</text><text x="590" y="368" text-anchor="middle" font-size="12" fill="#444">(todos)</text>
+<ellipse cx="590" cy="445" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="590" y="442" text-anchor="middle" font-size="13" fill="#111">Atualizar produto</text><text x="590" y="458" text-anchor="middle" font-size="12" fill="#444">(opcional)</text>
+<ellipse cx="590" cy="535" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="590" y="540" text-anchor="middle" font-size="13" fill="#111">Apagar produto</text>
+<ellipse cx="850" cy="175" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="850" y="180" text-anchor="middle" font-size="13" fill="#111">Cadastrar pedido</text>
+<ellipse cx="850" cy="265" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="850" y="262" text-anchor="middle" font-size="13" fill="#111">Consultar pedido</text><text x="850" y="278" text-anchor="middle" font-size="12" fill="#444">por ID</text>
+<ellipse cx="850" cy="355" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="850" y="352" text-anchor="middle" font-size="13" fill="#111">Listar pedidos</text><text x="850" y="368" text-anchor="middle" font-size="12" fill="#444">(todos)</text>
+<ellipse cx="850" cy="445" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="850" y="442" text-anchor="middle" font-size="13" fill="#111">Atualizar pedido</text><text x="850" y="458" text-anchor="middle" font-size="12" fill="#444">(opcional)</text>
+<ellipse cx="850" cy="535" rx="100" ry="31" fill="#fff" stroke="#222" stroke-width="1.4"/><text x="850" y="540" text-anchor="middle" font-size="13" fill="#111">Apagar pedido</text>
+<ellipse cx="850" cy="80" rx="100" ry="31" fill="#eef4ff" stroke="#222" stroke-width="1.4"/><text x="850" y="77" text-anchor="middle" font-size="13" fill="#111">Validar cliente e produto</text><text x="850" y="93" text-anchor="middle" font-size="12" fill="#444">existentes</text>
+<g stroke="#222" stroke-width="2" fill="none">
+<circle cx="70" cy="295" r="14" fill="#fff"/>
+<line x1="70" y1="309" x2="70" y2="365"/>
+<line x1="44" y1="327" x2="96" y2="327"/>
+<line x1="70" y1="365" x2="48" y2="405"/>
+<line x1="70" y1="365" x2="92" y2="405"/></g>
+<text x="70" y="427" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Usuário da API</text>
+</svg>

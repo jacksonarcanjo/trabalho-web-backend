@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Trabalho de Desenvolvimento Web Back-End - API REST Baozi Store</title>
+<style>
+  @page { size: A4 portrait; margin: 20mm 18mm 16mm; }
+  @page paisagem { size: A4 landscape; margin: 12mm 14mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #1c1c1c; font-size: 11pt; line-height: 1.55; }
+
+  h1 { font-size: 26pt; line-height: 1.15; margin: 0 0 6pt; color: #7e1a1a; letter-spacing: -0.4pt; }
+  h2 { font-size: 14.5pt; margin: 20pt 0 7pt; color: #7e1a1a; border-bottom: 1.5pt solid #7e1a1a; padding-bottom: 3pt; }
+  h3 { font-size: 11.5pt; margin: 13pt 0 4pt; color: #333; }
+  h2, h3 { break-after: avoid; page-break-after: avoid; }
+  h3 + table, h3 + .print, h3 + pre, h3 + p { break-before: avoid; }
+  p { margin: 0 0 8pt; text-align: justify; }
+  ul { margin: 2pt 0 9pt 18pt; padding: 0; }
+  li { margin-bottom: 2pt; }
+
+  /* ---------- capa ---------- */
+  .capa { height: 247mm; display: flex; flex-direction: column; justify-content: space-between;
+          page-break-after: always; }
+  .capa .topo { font-size: 10.5pt; color: #666; letter-spacing: 1.2pt; text-transform: uppercase; }
+  .capa .miolo { border-top: 3pt solid #7e1a1a; border-bottom: 1pt solid #ccc; padding: 16pt 0 20pt; }
+  .capa .tagline { font-size: 12.5pt; color: #555; margin: 0; }
+  .capa .ficha { font-size: 11pt; display: grid; grid-template-columns: 32mm 1fr;
+                 row-gap: 7pt; column-gap: 4mm; }
+  .capa .ficha b { color: #555; font-weight: 600; }
+  .capa .rodape { font-size: 10pt; color: #777; border-top: 1pt solid #ddd; padding-top: 8pt; }
+
+  /* ---------- sumario ---------- */
+  .sumario { margin: 0 0 6pt; }
+  .sumario .item { display: flex; align-items: baseline; font-size: 11pt; margin-bottom: 5pt; }
+  .sumario .item .nome { white-space: nowrap; }
+  .sumario .item .pontos { flex: 1; border-bottom: 1px dotted #aaa; margin: 0 6pt 3pt; }
+  .sumario .item .pg { color: #555; }
+
+  /* ---------- tabelas ---------- */
+  table { border-collapse: collapse; width: 100%; margin: 6pt 0 12pt; font-size: 9.5pt;
+          page-break-inside: avoid; }
+  table.flui { page-break-inside: auto; }
+  table.flui thead { display: table-header-group; }
+  table.flui tr { page-break-inside: avoid; }
+  th, td { border: 0.6pt solid #b0b0b0; padding: 4pt 7pt; text-align: left; vertical-align: top; }
+  th { background: #f4e9e9; font-weight: 600; }
+  tbody tr:nth-child(even) td { background: #fbfbfb; }
+  td.ent { background: #f8f3f3 !important; font-weight: 600; }
+
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; }
+  pre { background: #f6f6f6; border: 0.6pt solid #ccc; border-radius: 3px; padding: 7pt 9pt;
+        font-size: 9pt; line-height: 1.5; margin: 4pt 0 10pt; white-space: pre-wrap;
+        page-break-inside: avoid; }
+
+  .estudo { background: #fdf8f1; border: 0.6pt solid #e0cdb0; border-radius: 3px;
+            padding: 10pt 14pt; margin: 6pt 0 10pt; }
+  .estudo p:last-child { margin-bottom: 0; }
+  .nota { font-size: 10pt; color: #555; }
+
+  /* ---------- paginas em paisagem ---------- */
+  .paisagem { page: paisagem; page-break-before: always; }
+  .paisagem h2 { margin-top: 0; }
+  .paisagem img.figura { display: block; width: 100%; max-height: 150mm; object-fit: contain;
+                         border: 0.6pt solid #888; }
+  .paisagem img.limpa { border: none; max-height: 142mm; }
+  .legenda { font-size: 9.5pt; color: #333; margin-top: 4pt; }
+  .legenda b { color: #7e1a1a; }
+  .faixa { font-size: 10pt; color: #777; margin: 0 0 6pt; letter-spacing: 0.6pt;
+           text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- ======================= CAPA ======================= -->
+<div class="capa">
+  <div>
+    <div class="topo">Desenvolvimento Web Back-End &middot; Atividade Pr&aacute;tica</div>
+  </div>
+
+  <div class="miolo">
+    <h1>API REST &ndash; Baozi Store</h1>
+    <p class="tagline">Cadastro de clientes, produtos e pedidos de uma loja de p&atilde;o chin&ecirc;s,<br>
+      desenvolvida em Java com Spring Boot e Spring Data JPA.</p>
+  </div>
+
+  <div class="ficha">
+    <b>Aluno</b><span>JACKSON RAMOS</span>
+    <b>RU</b><span>5216686</span>
+    <b>Disciplina</b><span>Desenvolvimento Web Back-End</span>
+    <b>Professora</b><span>Luciane Kanashiro, Me.</span>
+    <b>Tecnologias</b><span>Java 21, Spring Boot 3.3, Spring Data JPA, Hibernate,<br>banco relacional H2 (modo MySQL), Postman</span>
+  </div>
+
+  <div class="rodape">Novembro de 2026</div>
+</div>
+
+<!-- ======================= SUMARIO ======================= -->
+<h2 style="margin-top:0">Sum&aacute;rio</h2>
+<div class="sumario">
+  <div class="item"><span class="nome">1. Descri&ccedil;&atilde;o da situa&ccedil;&atilde;o fict&iacute;cia</span><span class="pontos"></span><span class="pg">__P1__</span></div>
+  <div class="item"><span class="nome">2. Diagrama de Caso de Uso (UML)</span><span class="pontos"></span><span class="pg">__P2__</span></div>
+  <div class="item"><span class="nome">3. Especifica&ccedil;&atilde;o da API desenvolvida</span><span class="pontos"></span><span class="pg">__P3__</span></div>
+  <div class="item"><span class="nome">4. Prints do Postman</span><span class="pontos"></span><span class="pg">__P4__</span></div>
+  <div class="item"><span class="nome">5. Reposit&oacute;rio do projeto e como executar</span><span class="pontos"></span><span class="pg">__P5__</span></div>
+</div>
+
+<!-- ======================= 1 ======================= -->
+<h2>1. Descri&ccedil;&atilde;o da situa&ccedil;&atilde;o fict&iacute;cia</h2>
+<div class="estudo">
+  <p>A Baozi Store &eacute; uma pequena loja que vende p&atilde;o chin&ecirc;s. Para melhorar a organiza&ccedil;&atilde;o do neg&oacute;cio, foi criado um sistema simples para controlar clientes, produtos e pedidos.</p>
+  <p>Um cliente chamado <b>JacksonRamos5216686</b> realizou seu cadastro no sistema.</p>
+  <p>O produto vendido pela loja chama-se <b>Baozi de Porco</b> e &eacute; vendido por unidade, ao pre&ccedil;o de R$ 8,50.</p>
+  <p>Em um determinado momento, o cliente realizou um pedido de <b>3 unidades</b> do produto.</p>
+  <p>O sistema registra o cliente, o produto comprado e a quantidade solicitada, facilitando o controle da loja.</p>
+</div>
+<p>Essas mesmas informa&ccedil;&otilde;es &ndash; o cliente <code>JacksonRamos5216686</code>, o produto <code>Baozi de Porco</code> e a quantidade <code>3</code> &ndash; aparecem nos prints do Postman da se&ccedil;&atilde;o 4, pois foram os dados realmente cadastrados pela API durante os testes.</p>
+<p>A partir dessa situa&ccedil;&atilde;o, a API precisa oferecer tr&ecirc;s cadastros independentes (cliente, produto e pedido) e permitir consultar, listar e apagar cada um deles, seguindo os princ&iacute;pios REST vistos em aula.</p>
+
+<!-- ======================= 2 ======================= -->
+<div class="paisagem">
+  <h2>2. Diagrama de Caso de Uso (UML)</h2>
+  <img class="figura limpa" src="casos-de-uso.svg" alt="Diagrama de caso de uso da Baozi Store API">
+  <p class="legenda" style="text-align:justify"><b>Figura 1</b> &ndash; O ator <b>Usu&aacute;rio da API</b> &eacute; quem consome os endpoints (no caso destes testes, o Postman). Para cada entidade &ndash; Cliente, Produto e Pedido &ndash; existem os casos de uso de cadastrar, consultar por ID, listar todos, atualizar e apagar. O caso de uso <i>Cadastrar pedido</i> possui um relacionamento <code>&lt;&lt;include&gt;&gt;</code> com <i>Validar cliente e produto existentes</i>, porque um pedido s&oacute; &eacute; registrado se o cliente e o produto informados j&aacute; estiverem cadastrados. A atualiza&ccedil;&atilde;o (PUT) &eacute; opcional no enunciado e foi implementada.</p>
+</div>
+
+<!-- ======================= 3 ======================= -->
+<h2>3. Especifica&ccedil;&atilde;o da API desenvolvida</h2>
+
+<h3>3.1 Entidades criadas e campos</h3>
+<table>
+  <tr><th style="width:22%">Entidade (tabela)</th><th style="width:24%">Campo</th><th style="width:16%">Tipo Java</th><th>Observa&ccedil;&atilde;o</th></tr>
+  <tr><td class="ent" rowspan="4">Produto<br><span class="mono" style="font-weight:400;color:#777">produto</span></td><td>id</td><td>Long</td><td>Chave prim&aacute;ria, gerada automaticamente</td></tr>
+  <tr><td>nome</td><td>String</td><td>Obrigat&oacute;rio</td></tr>
+  <tr><td>preco</td><td>BigDecimal</td><td>Obrigat&oacute;rio, n&atilde;o pode ser negativo</td></tr>
+  <tr><td>estoque</td><td>Boolean</td><td>Obrigat&oacute;rio; <code>true</code> = dispon&iacute;vel em estoque</td></tr>
+  <tr><td class="ent" rowspan="3">Cliente<br><span class="mono" style="font-weight:400;color:#777">cliente</span></td><td>id</td><td>Long</td><td>Chave prim&aacute;ria, gerada automaticamente</td></tr>
+  <tr><td>nome</td><td>String</td><td>Obrigat&oacute;rio</td></tr>
+  <tr><td>clienteDesde</td><td>LocalDate</td><td>Data do cadastro; se n&atilde;o for enviada, assume a data de hoje</td></tr>
+  <tr><td class="ent" rowspan="4">Pedido<br><span class="mono" style="font-weight:400;color:#777">pedido</span></td><td>id</td><td>Long</td><td>Chave prim&aacute;ria, gerada automaticamente</td></tr>
+  <tr><td>cliente<br><span class="mono" style="color:#777">cliente_id</span></td><td>Cliente</td><td>Obrigat&oacute;rio. Chave estrangeira para <code>cliente</code> (<code>@ManyToOne</code>)</td></tr>
+  <tr><td>produto<br><span class="mono" style="color:#777">produto_id</span></td><td>Produto</td><td>Obrigat&oacute;rio. Chave estrangeira para <code>produto</code> (<code>@ManyToOne</code>)</td></tr>
+  <tr><td>quantidade</td><td>Integer</td><td>Obrigat&oacute;rio, deve ser maior que zero</td></tr>
+</table>
+
+<div style="page-break-inside:avoid">
+  <h3>3.2 Modelo de dados</h3>
+  <p>Um cliente pode realizar v&aacute;rios pedidos e um produto pode aparecer em v&aacute;rios pedidos; cada pedido, por&eacute;m, pertence a um &uacute;nico cliente e cont&eacute;m um &uacute;nico produto, na quantidade informada &ndash; exatamente o pedido simples descrito no enunciado.</p>
+  <img src="der.svg" alt="Diagrama entidade-relacionamento" style="display:block;width:100%;height:auto;margin:6pt 0 2pt">
+  <p class="legenda"><b>Figura 2</b> &ndash; Diagrama Entidade-Relacionamento das tabelas geradas pelo Hibernate a partir das entidades JPA. As cardinalidades mostram que um cliente realiza v&aacute;rios pedidos e um produto aparece em v&aacute;rios pedidos.</p>
+</div>
+
+<h3>3.3 Endpoints implementados</h3>
+<p>Para cada entidade foram implementados os quatro endpoints obrigat&oacute;rios (POST, GET por ID, GET geral e DELETE), mais o PUT, que o enunciado trata como opcional.</p>
+<table class="flui">
+  <thead><tr><th style="width:14%">M&eacute;todo</th><th style="width:26%">Rota</th><th style="width:34%">Fun&ccedil;&atilde;o</th><th>Resposta</th></tr></thead>
+  <tr><td>POST</td><td><code>/clientes</code></td><td>Cadastrar cliente</td><td>201 Created + JSON</td></tr>
+  <tr><td>GET</td><td><code>/clientes/{id}</code></td><td>Consultar cliente por ID</td><td>200 OK / 404</td></tr>
+  <tr><td>GET</td><td><code>/clientes</code></td><td>Listar todos os clientes</td><td>200 OK</td></tr>
+  <tr><td>PUT</td><td><code>/clientes/{id}</code></td><td>Atualizar cliente <span style="color:#777">(opcional)</span></td><td>200 OK / 404</td></tr>
+  <tr><td>DELETE</td><td><code>/clientes/{id}</code></td><td>Apagar cliente</td><td>204 No Content / 404</td></tr>
+  <tr><td>POST</td><td><code>/produtos</code></td><td>Cadastrar produto</td><td>201 Created + JSON</td></tr>
+  <tr><td>GET</td><td><code>/produtos/{id}</code></td><td>Consultar produto por ID</td><td>200 OK / 404</td></tr>
+  <tr><td>GET</td><td><code>/produtos</code></td><td>Listar todos os produtos</td><td>200 OK</td></tr>
+  <tr><td>PUT</td><td><code>/produtos/{id}</code></td><td>Atualizar produto <span style="color:#777">(opcional)</span></td><td>200 OK / 404</td></tr>
+  <tr><td>DELETE</td><td><code>/produtos/{id}</code></td><td>Apagar produto</td><td>204 No Content / 404</td></tr>
+  <tr><td>POST</td><td><code>/pedidos</code></td><td>Registrar pedido</td><td>201 Created + JSON</td></tr>
+  <tr><td>GET</td><td><code>/pedidos/{id}</code></td><td>Consultar pedido por ID</td><td>200 OK / 404</td></tr>
+  <tr><td>GET</td><td><code>/pedidos</code></td><td>Listar todos os pedidos</td><td>200 OK</td></tr>
+  <tr><td>PUT</td><td><code>/pedidos/{id}</code></td><td>Atualizar pedido <span style="color:#777">(opcional)</span></td><td>200 OK / 404</td></tr>
+  <tr><td>DELETE</td><td><code>/pedidos/{id}</code></td><td>Apagar pedido</td><td>204 No Content / 404</td></tr>
+</table>
+
+<h3>3.4 Corpo das requisi&ccedil;&otilde;es e c&oacute;digos de resposta</h3>
+<p>Todos os endpoints recebem e devolvem JSON. No pedido, o cliente e o produto s&atilde;o informados apenas pelo <code>id</code>, e a API devolve os dados completos dos dois na resposta:</p>
+<pre>POST /clientes   {"nome": "JacksonRamos5216686", "clienteDesde": "2026-11-29"}
+POST /produtos   {"nome": "Baozi de Porco", "preco": 8.50, "estoque": true}
+POST /pedidos    {"cliente": {"id": 1}, "produto": {"id": 1}, "quantidade": 3}</pre>
+<p>Al&eacute;m das respostas de sucesso, a API trata os erros mais comuns:</p>
+<ul>
+  <li><b>400 Bad Request</b> &ndash; campo obrigat&oacute;rio faltando ou inv&aacute;lido (a resposta lista os campos com erro);</li>
+  <li><b>404 Not Found</b> &ndash; ID inexistente na consulta, ou cliente/produto inexistente ao registrar um pedido;</li>
+  <li><b>409 Conflict</b> &ndash; tentativa de apagar um cliente ou produto que ainda est&aacute; vinculado a um pedido.</li>
+</ul>
+
+<h3>3.5 Arquitetura e banco de dados</h3>
+<p>O projeto segue o padr&atilde;o MVC do Spring, com a arquitetura m&iacute;nima pedida no enunciado:</p>
+<ul>
+  <li><code>br.com.baozistore.model</code> &ndash; entidades JPA <code>Cliente</code>, <code>Produto</code> e <code>Pedido</code>, com as anota&ccedil;&otilde;es de mapeamento e de valida&ccedil;&atilde;o;</li>
+  <li><code>br.com.baozistore.repository</code> &ndash; interfaces que estendem <code>JpaRepository</code> (Spring Data JPA), respons&aacute;veis pelo acesso ao banco;</li>
+  <li><code>br.com.baozistore.controller</code> &ndash; controllers REST (<code>@RestController</code>) que exp&otilde;em os endpoints em JSON.</li>
+</ul>
+<p>O banco relacional utilizado &eacute; o <b>H2 em arquivo</b> (<code>jdbc:h2:file:./data/baozistore</code>, em modo de compatibilidade MySQL), op&ccedil;&atilde;o permitida pelo enunciado. As tabelas s&atilde;o criadas automaticamente pelo Hibernate a partir das entidades (<code>spring.jpa.hibernate.ddl-auto=update</code>). O projeto tamb&eacute;m traz o perfil <code>mysql</code> (arquivo <code>application-mysql.properties</code>) para executar a mesma API em um servidor MySQL, bastando trocar o perfil na inicializa&ccedil;&atilde;o.</p>
+<pre>cliente(id PK, nome, cliente_desde)
+produto(id PK, nome, preco, estoque)
+pedido (id PK, cliente_id FK -&gt; cliente.id, produto_id FK -&gt; produto.id, quantidade)</pre>
+
+<!-- ======================= 4 ======================= -->
+<h2 style="page-break-before:always">4. Prints do Postman</h2>
+<p>Os testes a seguir foram executados no Postman, com a API rodando em <code>http://localhost:8080</code> e o banco de dados inicialmente vazio. As requisi&ccedil;&otilde;es seguem a ordem natural do estudo de caso: primeiro o cliente, depois o produto e, por fim, o pedido que liga os dois.</p>
+<p>Em todos os prints aparecem os dados da descri&ccedil;&atilde;o da se&ccedil;&atilde;o 1: o cliente <b>JacksonRamos5216686</b>, o produto <b>Baozi de Porco</b> (R$ 8,50) e a quantidade <b>3</b>. Em cada imagem &eacute; poss&iacute;vel ver o m&eacute;todo HTTP, a URL, o corpo enviado, o c&oacute;digo de status retornado e o JSON de resposta.</p>
+<table>
+  <tr><th style="width:16%">Figura</th><th style="width:40%">Requisi&ccedil;&atilde;o</th><th>Resultado esperado</th></tr>
+  <tr><td>3, 4 e 5</td><td>POST de cliente, produto e pedido</td><td>201 Created</td></tr>
+  <tr><td>6, 7 e 8</td><td>GET geral das tr&ecirc;s entidades</td><td>200 OK</td></tr>
+  <tr><td>9, 10 e 11</td><td>GET por ID das tr&ecirc;s entidades</td><td>200 OK</td></tr>
+  <tr><td>12 e 13</td><td>DELETE de um pedido e confer&ecirc;ncia</td><td>204 No Content e 404 Not Found</td></tr>
+</table>
+
+<div class="paisagem">
+  <p class="faixa">4.1 POST &ndash; cria&ccedil;&atilde;o de cada entidade</p>
+  <img class="figura" src="prints/01-post-cliente.png" alt="POST /clientes no Postman">
+  <p class="legenda"><b>Figura 3</b> &ndash; <code>POST /clientes</code>: cadastro do cliente <b>JacksonRamos5216686</b>. A API respondeu <b>201 Created</b> e devolveu o cliente j&aacute; com o <code>id</code> 1 gerado pelo banco.</p>
+</div>
+
+<div class="paisagem">
+  <img class="figura" src="prints/02-post-produto.png" alt="POST /produtos no Postman">
+  <p class="legenda"><b>Figura 4</b> &ndash; <code>POST /produtos</code>: cadastro do produto <b>Baozi de Porco</b>, com pre&ccedil;o 8.50 e estoque <code>true</code>. Resposta <b>201 Created</b>, produto com <code>id</code> 1.</p>
+</div>
+
+<div class="paisagem">
+  <img class="figura" src="prints/03-post-pedido.png" alt="POST /pedidos no Postman">
+  <p class="legenda"><b>Figura 5</b> &ndash; <code>POST /pedidos</code>: pedido de <b>3 unidades</b> do Baozi de Porco pelo cliente JacksonRamos5216686. Foram enviados apenas os IDs e a API respondeu <b>201 Created</b> com os dados completos do cliente e do produto.</p>
+</div>
+
+<div class="paisagem">
+  <p class="faixa">4.2 GET geral &ndash; listagem de todas as entidades</p>
+  <img class="figura" src="prints/04-get-clientes.png" alt="GET /clientes no Postman">
+  <p class="legenda"><b>Figura 6</b> &ndash; <code>GET /clientes</code>: listagem de todos os clientes cadastrados (<b>200 OK</b>).</p>
+</div>
+
+<div class="paisagem">
+  <img class="figura" src="prints/05-get-produtos.png" alt="GET /produtos no Postman">
+  <p class="legenda"><b>Figura 7</b> &ndash; <code>GET /produtos</code>: listagem de todos os produtos cadastrados (<b>200 OK</b>).</p>
+</div>
+
+<div class="paisagem">
+  <img class="figura" src="prints/06-get-pedidos.png" alt="GET /pedidos no Postman">
+  <p class="legenda"><b>Figura 8</b> &ndash; <code>GET /pedidos</code>: listagem de todos os pedidos (<b>200 OK</b>). O pedido aparece com o cliente, o produto e a quantidade 3.</p>
+</div>
+
+<div class="paisagem">
+  <p class="faixa">4.3 GET por ID &ndash; consulta individual</p>
+  <img class="figura" src="prints/07-get-cliente-id.png" alt="GET /clientes/1 no Postman">
+  <p class="legenda"><b>Figura 9</b> &ndash; <code>GET /clientes/1</code>: consulta do cliente pelo ID (<b>200 OK</b>).</p>
+</div>
+
+<div class="paisagem">
+  <img class="figura" src="prints/08-get-produto-id.png" alt="GET /produtos/1 no Postman">
+  <p class="legenda"><b>Figura 10</b> &ndash; <code>GET /produtos/1</code>: consulta do produto pelo ID (<b>200 OK</b>).</p>
+</div>
+
+<div class="paisagem">
+  <img class="figura" src="prints/09-get-pedido-id.png" alt="GET /pedidos/1 no Postman">
+  <p class="legenda"><b>Figura 11</b> &ndash; <code>GET /pedidos/1</code>: consulta do pedido pelo ID (<b>200 OK</b>), mostrando o cliente JacksonRamos5216686, o produto Baozi de Porco e a quantidade 3.</p>
+</div>
+
+<div class="paisagem">
+  <p class="faixa">4.4 DELETE &ndash; exclus&atilde;o de um registro</p>
+  <img class="figura" src="prints/10-delete-pedido.png" alt="DELETE /pedidos/2 no Postman">
+  <p class="legenda"><b>Figura 12</b> &ndash; <code>DELETE /pedidos/2</code>: para preservar o pedido principal da descri&ccedil;&atilde;o, foi registrado um segundo pedido (2 unidades, mesmo cliente e produto) e ele foi apagado. A API respondeu <b>204 No Content</b>, o status correto para uma exclus&atilde;o sem corpo de resposta.</p>
+</div>
+
+<div class="paisagem">
+  <img class="figura" src="prints/11-get-pedido-apagado.png" alt="GET /pedidos/2 apos o DELETE">
+  <p class="legenda"><b>Figura 13</b> &ndash; <code>GET /pedidos/2</code> ap&oacute;s a exclus&atilde;o: a API responde <b>404 Not Found</b>, confirmando que o pedido foi realmente removido do banco de dados.</p>
+</div>
+
+<!-- ======================= 5 ======================= -->
+<h2 style="page-break-before:always">5. Reposit&oacute;rio do projeto e como executar</h2>
+<p>O c&oacute;digo-fonte completo &ndash; pacotes <code>model</code>, <code>repository</code> e <code>controller</code>, <code>pom.xml</code>, configura&ccedil;&atilde;o do banco, cole&ccedil;&atilde;o do Postman e os arquivos deste documento &ndash; est&aacute; dispon&iacute;vel em:</p>
+<p class="mono" style="font-size:11pt;background:#f6f6f6;border:0.6pt solid #ccc;padding:8pt 10pt;border-radius:3px">__LINK_REPOSITORIO__</p>
+
+<h3>Como executar o projeto</h3>
+<p>&Eacute; necess&aacute;rio ter o Java 21 e o Maven instalados. Na pasta do projeto, basta executar:</p>
+<pre>mvn spring-boot:run</pre>
+<p>A API sobe em <code>http://localhost:8080</code> e j&aacute; cria as tabelas no banco H2. Para executar com MySQL, crie o banco <code>baozistore</code>, ajuste o usu&aacute;rio e a senha em <code>application-mysql.properties</code> e inicie com o perfil correspondente:</p>
+<pre>mvn spring-boot:run -Dspring-boot.run.profiles=mysql</pre>
+<p>A cole&ccedil;&atilde;o <code>postman/Baozi-Store.postman_collection.json</code> pode ser importada no Postman para repetir exatamente os testes das figuras 3 a 13.</p>
+
+<h3>Estrutura de pastas</h3>
+<pre>baozi-store
+├── pom.xml
+├── src/main/java/br/com/baozistore
+│   ├── BaoziStoreApplication.java
+│   ├── model        → Cliente.java, Produto.java, Pedido.java
+│   ├── repository   → ClienteRepository.java, ProdutoRepository.java, PedidoRepository.java
+│   └── controller   → ClienteController.java, ProdutoController.java, PedidoController.java,
+│                      ApiExceptionHandler.java
+├── src/main/resources
+│   ├── application.properties          → banco H2 (padrão)
+│   └── application-mysql.properties    → perfil opcional para MySQL
+├── postman/Baozi-Store.postman_collection.json
+└── docs             → este relatório, os diagramas e os prints</pre>
+
+</body>
+</html>
